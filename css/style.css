@@ -1,0 +1,311 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+.menu {
+    background-color: #030428;
+    border-radius: 10px;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+header {
+    background-color: #080943;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    color: aliceblue;
+}
+
+.sobre {
+    margin-top: 100px;
+}
+
+#servicio {
+    margin-top: 50px;
+}
+
+/* --- CONTENEDOR PRINCIPAL (Opcional, para centrar todo) --- */
+.main-container {
+    max-width: 900px;
+    /* Ancho máximo para que no se estire demasiado en pantallas grandes */
+    margin: 0 auto;
+}
+
+#redes ul {
+    position: absolute;
+    top: 250px;
+    right: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#redes ul li {
+    list-style: none;
+    filter: invert(1);
+    margin: 20px;
+}
+
+#redes ul li a {
+    display: flex;
+    justify-content: center;
+}
+
+#redes ul li a img {
+    height: 30px;
+
+}
+
+article {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #030428;
+}
+
+article #Bienvenida {
+    max-width: 100px;
+    color: #DEE2B0;
+}
+
+.contenedor {
+    display: flex;
+    align-items: center;
+}
+
+.contenedor image {
+    width: 200px;
+    height: max-content;
+    margin-right: 30px;
+}
+
+article #Bienvenida h2 {
+    margin: 30px;
+    max-width: 600px;
+    font-size: 6em;
+    line-height: 1em;
+    text-transform: uppercase;
+}
+
+article #Bienvenida h2 span {
+    color: #B3B56C;
+    max-width: 150px;
+    /*Tamaño de letra*/
+    font-size: 1em;
+    font-weight: 500;
+    /*Grosor de letra*/
+}
+
+.materiales-section {
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.materiales-section h2 {
+    font-size: 2rem;
+    color: #2c2c54;
+    margin-bottom: 10px;
+}
+
+.materiales-section p {
+    color: #555;
+    font-size: 1rem;
+}
+
+/* --- CONTENEDOR GRID (LA ESTRUCTURA CLAVE) --- */
+.grid-materiales {
+    display: grid;
+    /* Dos columnas del mismo ancho */
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 200px;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* --- ESTILOS COMUNES DE LAS TARJETAS --- */
+.cardM {
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    color: white;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    background-size: cover;
+    background-position: center;
+}
+
+.cardM:hover {
+    transform: translateY(-8px);
+}
+
+
+/* METAL: La clave es 'grid-row: span 2' para que sea alta */
+.cardM.metal {
+    grid-row: span 2;
+    background-image: url('../assets/images/Metal.png');
+    color: #C6C6C6;
+}
+
+.cardM.cuero {
+    background-image: url('../assets/images/Cuero.png');
+    color: #A27B6F;
+}
+
+.cardM.madera {
+    background-image: url('../assets/images/Madera.png');
+    color: #CC9473;
+}
+
+.cardM.acrilico {
+    background-image: url('../assets/images/Acrilico.png');
+    color: #E3DDDD;
+}
+
+.cardM.ceramica {
+    background-image: url('../assets/images/Ceramica.png');
+    color: #F6ECE6;
+    text-shadow: none;
+}
+
+.contenedor-preguntas {
+    background-color: #4F6815;
+    padding: 60px;
+}
+
+.contenedor-preguntas h2 {
+    color: white;
+    text-align: center;
+    font-size: 45pt;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background-image: url('../assets/images/servicios1.jpg');
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    padding: 20px;
+    text-align: center;
+
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    font-size: 1.5em;
+    color: #333;
+}
+
+.card p {
+    font-size: 1em;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.split-card {
+    display: flex;
+    /* Activa Flexbox para poner elementos lado a lado */
+    height: 200px;
+    /* Altura fija para asegurar el aspecto rectangular de la imagen */
+    border-radius: 20px;
+    /* Bordes redondeados generales */
+    overflow: hidden;
+    /* CRUCIAL: Recorta el contenido que se salga de los bordes redondeados */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    /* Sombra suave */
+    margin-bottom: 30px;
+    /* Espacio grande entre una sección y otra, como en la foto */
+    background-color: #fff;
+    /* Fondo de seguridad */
+}
+
+
+.card-text {
+    flex: 1;
+    /* Ocupa el 50% del espacio disponible (1 parte de 2) */
+    background-color: #b3b785;
+    /* El color azul grisáceo de tu imagen */
+
+    /* Centrado perfecto con Flexbox */
+    display: flex;
+    justify-content: center;
+    /* Centrado horizontal */
+    align-items: center;
+    /* Centrado vertical */
+    padding: 20px;
+}
+
+.card-text h3 {
+    color: #080943;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* --- LADO DERECHO: LA IMAGEN --- */
+.card-image {
+    flex: 1;
+    /* Ocupa el otro 50% del espacio */
+    position: relative;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    /* PROPIEDAD MÁGICA: 'cover' hace que la imagen llene todo el espacio 
+               sin deformarse, recortando lo que sobre. */
+    object-fit: cover;
+    display: block;
+    /* Elimina espacios extraños debajo de la imagen */
+}
+
+.contenedor-p {
+    background-color: #76070D;
+    padding: 20px;
+}
+
+.contenedor-p h2 {
+    color: white;
+    text-align: center;
+    font-size: 30pt;
+}
+
+.contenedor-form{
+    background-color: #030625;
+    padding: 20px;
+
+}
+
+.contenedor-form h2{
+   color: white;
+   font-size: 35pt;
+}
+
+.contenedor-form p{
+   color: white;
+    font-size: 18pt;
+}
+
